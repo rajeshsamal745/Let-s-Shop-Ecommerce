@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Cross Browser Testing Suite" parallel="none" thread-count="2" preserve-order="true">
+    <!-- Test Configuration for Chrome -->
+    <test name="Chrome Tests">
+        <parameter name="browser" value="chrome"/>
+        <groups>
+            <run>
+                <include name="smoke"/> <!-- Include only smoke tests -->
+                <include name="regression"/> <!-- Include regression tests -->
+                <include name="sanity"/> <!-- Include sanity tests -->
+            </run>
+        </groups>
+        <classes>
+            <class name="base.BaseTest"/> <!-- Include BaseTest for setup -->
+            <class name="tests.ShoppingTest"/>
+            <class name="tests.DeleteAllOrders"/>
+            <class name="tests.EndToEndShopping"/>
+            <class name="tests.LoginWithExcelDataTest"/>
+        </classes>
+    </test>
+
+    <!-- Test Configuration for Microsoft Edge -->
+<!--    <test name="Edge Tests">-->
+<!--        <parameter name="browser" value="edge"/>-->
+
+<!--        <classes>-->
+<!--            <class name="tests.EndToEndShopping">-->
+<!--                <methods>-->
+<!--                    <include name="testEndToEndFlow"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="tests.LoginWithExcelDataTest">-->
+<!--                <methods>-->
+<!--                    <include name="testLoginWithDifferentCredentials"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="tests.ShoppingTest">-->
+<!--                <methods>-->
+<!--                    <include name="testEndToEndShoppingFlow"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--            <class name="tests.DeleteAllOrders">-->
+<!--                <methods>-->
+<!--                    <include name="testDeleteAllOrders"/>-->
+<!--                </methods>-->
+<!--            </class>-->
+<!--        </classes>-->
+<!--    </test>-->
+</suite>
